@@ -1,0 +1,13 @@
+{
+  "name": "growthforai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p dist && cp -R public/. dist/",
+    "dev": "npx serve public",
+    "preview": "npx serve dist"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
