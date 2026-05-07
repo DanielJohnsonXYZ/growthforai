@@ -1,6 +1,6 @@
 # Growth For AI
 
-Static marketing site for Growth For AI, hosted on Cloudflare Pages.
+Static marketing site for Growth For AI, hosted on Cloudflare Pages with a Cloudflare-native referral waitlist.
 
 ## Local development
 
@@ -19,12 +19,21 @@ The production output is written to `dist/`.
 
 ## Cloudflare Pages settings
 
-Connect this repository in Cloudflare Pages:
-
 - Repository: `DanielJohnsonXYZ/growthforai`
 - Production branch: `main`
 - Build command: `npm run build`
 - Build output directory: `dist`
 - Project name: `growthforai`
 
-After the GitHub integration is connected, every push to `main` will trigger a Cloudflare Pages production deploy.
+Every push to `main` triggers a Cloudflare Pages production deploy.
+
+## Referral waitlist
+
+The waitlist uses:
+
+- `functions/api/waitlist.js` for signup/status API routes
+- `public/waitlist.js` for the browser form and share-link UI
+- Cloudflare D1 database: `growthforai-waitlist`
+- Pages binding: `WAITLIST_DB`
+
+The D1 table is `waitlist_signups`. Each signup receives a unique referral code and share link like `https://growthforai.com/?ref=CODE`.
