@@ -61,8 +61,10 @@ li + li { margin-top: .7rem; }
   font-weight: 800;
   border-radius: 8px;
   box-shadow: 0 12px 28px rgba(9, 75, 57, .18);
+  cursor: pointer;
 }
 .button:hover { background: var(--accent); }
+.button:disabled { cursor: wait; opacity: .68; }
 .button.ghost { background: transparent; color: var(--accent-strong); box-shadow: none; }
 .button.small { min-height: 38px; padding: .55rem .8rem; }
 
@@ -97,6 +99,73 @@ li + li { margin-top: .7rem; }
 .hero-panel div { background: rgba(255,255,255,.78); padding: 1.2rem; min-height: 132px; }
 .hero-panel strong { display: block; font-size: 2.2rem; line-height: 1; }
 .hero-panel span { display: block; margin-top: .8rem; color: var(--muted); }
+
+.waitlist-section {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(320px, 520px);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  background: #eef2e8;
+}
+.waitlist-copy p { max-width: 720px; }
+.waitlist-form {
+  display: grid;
+  gap: .9rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+.waitlist-form label { display: grid; gap: .35rem; font-weight: 800; color: var(--ink); }
+.waitlist-form label span { font-size: .9rem; }
+.waitlist-form input,
+.waitlist-form select,
+.share-link-row input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .8rem .9rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fbfaf6;
+}
+.form-note { font-size: .9rem; margin: 0; }
+.waitlist-result {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fbfaf6;
+}
+.waitlist-result.success { border-color: rgba(13, 107, 79, .35); background: #f1f8f4; }
+.waitlist-result.error { border-color: rgba(159, 70, 51, .4); background: #fff4ef; color: var(--rust); }
+.waitlist-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .7rem;
+  margin-bottom: 1rem;
+}
+.waitlist-status-grid div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .85rem;
+  background: var(--panel);
+}
+.waitlist-status-grid strong { display: block; font-size: 1.7rem; line-height: 1; }
+.waitlist-status-grid span { display: block; margin-top: .4rem; color: var(--muted); font-size: .84rem; }
+.share-link-label { display: block; font-size: .9rem; font-weight: 900; margin-bottom: .45rem; }
+.share-link-row { display: grid; grid-template-columns: 1fr auto; gap: .6rem; }
+.reward-list { display: grid; gap: .55rem; padding: 0; margin-top: 1rem; list-style: none; }
+.reward-list li {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .75rem;
+  background: rgba(255,255,255,.68);
+  color: var(--muted);
+}
+.reward-list.static { margin-top: 1.2rem; max-width: 680px; }
+.reward-list .is-unlocked { color: var(--accent-strong); border-color: rgba(13, 107, 79, .3); font-weight: 900; }
 
 .logos { display: grid; gap: 1rem; border-block: 1px solid var(--line); }
 .logo-row { display: flex; flex-wrap: wrap; gap: .8rem; }
@@ -160,11 +229,9 @@ li + li { margin-top: .7rem; }
   color: var(--ink);
 }
 
-.moment { background: #f3eee7; }
 .fit { background: #11130f; color: #fff; }
 .fit p, .fit li { color: #d9ded2; }
 .fit .compare > div { background: #1d211b; border-color: #343a31; }
-.case-study { background: #eef2e8; }
 .timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; margin-top: 2rem; }
 .timeline strong { color: var(--accent-strong); }
 .avatar {
@@ -198,7 +265,7 @@ footer p { margin: 0; }
 @media (max-width: 920px) {
   .site-header { grid-template-columns: 1fr auto; }
   .site-header nav { display: none; }
-  .hero, .split, .compare { grid-template-columns: 1fr; }
+  .hero, .split, .compare, .waitlist-section { grid-template-columns: 1fr; }
   .cards.three, .timeline, .artifact-list { grid-template-columns: 1fr; }
   .section { padding-left: 1rem; padding-right: 1rem; }
 }
@@ -206,6 +273,6 @@ footer p { margin: 0; }
 @media (max-width: 560px) {
   h1 { font-size: 3rem; }
   h2 { font-size: 2.15rem; }
-  .hero-panel { grid-template-columns: 1fr; }
-  .actions .button { width: 100%; }
+  .hero-panel, .waitlist-status-grid, .share-link-row { grid-template-columns: 1fr; }
+  .actions .button, .waitlist-form .button { width: 100%; }
 }
