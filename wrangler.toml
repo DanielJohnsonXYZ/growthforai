@@ -1,3 +1,8 @@
 name = "growthforai"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-05-07"
+
+[[d1_databases]]
+binding = "WAITLIST_DB"
+database_name = "growthforai-waitlist"
+database_id = "7a687800-f141-4eef-8d88-a73efc49cd7d"
