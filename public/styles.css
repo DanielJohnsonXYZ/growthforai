@@ -40,7 +40,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 3px solid rgba(13, 107, 79, .5);
+  outline: 3px solid rgba(31, 79, 143, .45);
   outline-offset: 2px;
 }
 
