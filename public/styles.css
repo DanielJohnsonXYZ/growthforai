@@ -57,8 +57,19 @@ summary:focus-visible {
   border-bottom: 1px solid rgba(23, 32, 39, 0.08);
   backdrop-filter: blur(14px);
 }
-.brand { font-weight: 900; font-size: 1.25rem; }
+.brand { font-weight: 900; font-size: 1.25rem; display: inline-flex; align-items: center; gap: .55rem; }
 .brand span { color: var(--accent); }
+.brand-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg, rgba(31,79,143,.18), rgba(31,79,143,.04)),
+    radial-gradient(circle at 24% 72%, #1f4f8f 0 2px, transparent 3px),
+    radial-gradient(circle at 52% 48%, #1f4f8f 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 24%, #1f4f8f 0 2px, transparent 3px);
+  border: 1px solid rgba(31,79,143,.25);
+}
 .site-header nav, footer nav { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
 .site-header nav a, footer nav a { color: var(--muted); font-size: .92rem; }
 .site-header nav a {
@@ -162,6 +173,50 @@ summary:focus-visible {
   color: transparent;
 }
 .actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+.dossier-preview {
+  border: 1px solid rgba(31,79,143,.22);
+  background: rgba(255,255,255,.88);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 36px rgba(23, 32, 39, 0.14);
+  overflow: hidden;
+}
+.dossier-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(31,79,143,.18);
+}
+.dossier-tabs span {
+  background: #f7f9fc;
+  padding: .65rem .5rem;
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #3e4e61;
+  font-weight: 800;
+  text-align: center;
+}
+.dossier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  padding: .85rem;
+}
+.dossier-grid article {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: .85rem;
+}
+.dossier-grid h3 {
+  font-size: .95rem;
+  margin-bottom: .35rem;
+}
+.dossier-grid p {
+  margin: 0;
+  font-size: .85rem;
+}
+.stats-strip { padding-top: 0; }
 .hero-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -264,12 +319,23 @@ summary:focus-visible {
 }
 .logo-row span:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 18px rgba(14, 35, 29, .08);
+  box-shadow: 0 10px 18px rgba(23, 32, 39, .08);
 }
 
 .problem {
   background: linear-gradient(145deg, #172027 0%, #1c2f45 68%, #172027 100%);
   color: #fff;
+  position: relative;
+}
+.problem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
 }
 .problem p, .problem blockquote { color: #d9ded2; }
 .problem blockquote {
@@ -317,6 +383,13 @@ summary:focus-visible {
 .cards { display: grid; gap: 1rem; margin-top: 2rem; }
 .cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cards article > p:first-child { color: var(--rust); font-weight: 900; font-size: .82rem; text-transform: uppercase; }
+.pillars article {
+  border-top: 3px solid rgba(31,79,143,.35);
+  background: linear-gradient(180deg, rgba(31,79,143,.04), #fff 40%);
+}
+.sample-outputs .cards article {
+  min-height: 176px;
+}
 .artifacts { background: #eff3f8; }
 .artifact-list {
   list-style: none;
@@ -426,6 +499,7 @@ footer p { margin: 0; }
   .site-header { grid-template-columns: 1fr auto; padding-top: .8rem; padding-bottom: .8rem; }
   .site-header nav { display: none; }
   .hero, .split, .compare, .waitlist-section { grid-template-columns: 1fr; }
+  .dossier-tabs { grid-template-columns: 1fr 1fr; }
   .cards.three, .timeline, .artifact-list { grid-template-columns: 1fr; }
   .section {
     padding-top: clamp(2.6rem, 7vw, 4rem);
@@ -435,6 +509,7 @@ footer p { margin: 0; }
   }
   .hero { min-height: auto; align-items: start; }
   .hero-panel div { min-height: 112px; }
+  .dossier-grid { grid-template-columns: 1fr; }
   .waitlist-form { padding: 1rem; }
   .button, .waitlist-form input, .waitlist-form select { min-height: 48px; }
   .share-link-row { grid-template-columns: 1fr; }
