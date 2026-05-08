@@ -72,7 +72,7 @@
       show(error.message || "Could not join right now. Try again.", "error");
     } finally {
       button.disabled = false;
-      button.textContent = "Join the waitlist";
+      button.textContent = "Apply for Cohort 01";
     }
   });
 })();
