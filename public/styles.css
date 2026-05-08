@@ -13,6 +13,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+main { overflow-x: clip; }
 body {
   margin: 0;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -23,12 +24,20 @@ body {
 
 a { color: inherit; text-decoration: none; }
 p { margin: 0 0 1rem; color: var(--muted); }
-h1, h2, h3 { margin: 0; line-height: 1.02; letter-spacing: 0; }
-h1 { font-size: clamp(3rem, 8vw, 7.8rem); max-width: 980px; }
-h2 { font-size: clamp(2.1rem, 5vw, 4.9rem); max-width: 900px; }
+h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6.2vw, 5.8rem); max-width: 18ch; }
+h2 { font-size: clamp(2rem, 4.2vw, 4rem); max-width: 24ch; }
 h3 { font-size: 1.25rem; }
 ul, ol { margin: 0; padding-left: 1.2rem; color: var(--muted); }
 li + li { margin-top: .7rem; }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid rgba(13, 107, 79, .5);
+  outline-offset: 2px;
+}
 
 .site-header {
   position: sticky;
@@ -66,10 +75,11 @@ li + li { margin-top: .7rem; }
 .button:hover { background: var(--accent); }
 .button:disabled { cursor: wait; opacity: .68; }
 .button.ghost { background: transparent; color: var(--accent-strong); box-shadow: none; }
-.button.small { min-height: 38px; padding: .55rem .8rem; }
+.button.small { min-height: 44px; padding: .6rem .8rem; }
 
 .section { padding: clamp(4rem, 8vw, 8rem) clamp(1rem, 5vw, 5rem); }
 .compact { padding-top: 2rem; padding-bottom: 2rem; }
+.section[id] { scroll-margin-top: 6rem; }
 .eyebrow {
   color: var(--accent-strong);
   font-size: .78rem;
@@ -80,7 +90,7 @@ li + li { margin-top: .7rem; }
 .lede { font-size: clamp(1.15rem, 2.2vw, 1.55rem); max-width: 780px; color: #393d37; }
 
 .hero {
-  min-height: 86vh;
+  min-height: clamp(34rem, 72vh, 52rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
   gap: clamp(2rem, 5vw, 5rem);
@@ -155,6 +165,7 @@ li + li { margin-top: .7rem; }
 .waitlist-status-grid span { display: block; margin-top: .4rem; color: var(--muted); font-size: .84rem; }
 .share-link-label { display: block; font-size: .9rem; font-weight: 900; margin-bottom: .45rem; }
 .share-link-row { display: grid; grid-template-columns: 1fr auto; gap: .6rem; }
+.share-link-row .button { white-space: nowrap; }
 .reward-list { display: grid; gap: .55rem; padding: 0; margin-top: 1rem; list-style: none; }
 .reward-list li {
   margin: 0;
@@ -262,17 +273,49 @@ footer {
 }
 footer p { margin: 0; }
 
+@media (min-width: 1280px) {
+  .site-header,
+  .section,
+  footer {
+    padding-left: clamp(2rem, 6vw, 7rem);
+    padding-right: clamp(2rem, 6vw, 7rem);
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1.08fr) minmax(360px, 440px);
+  }
+}
+
 @media (max-width: 920px) {
-  .site-header { grid-template-columns: 1fr auto; }
+  .site-header { grid-template-columns: 1fr auto; padding-top: .8rem; padding-bottom: .8rem; }
   .site-header nav { display: none; }
   .hero, .split, .compare, .waitlist-section { grid-template-columns: 1fr; }
   .cards.three, .timeline, .artifact-list { grid-template-columns: 1fr; }
-  .section { padding-left: 1rem; padding-right: 1rem; }
+  .section {
+    padding-top: clamp(2.6rem, 7vw, 4rem);
+    padding-bottom: clamp(2.6rem, 7vw, 4rem);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .hero { min-height: auto; align-items: start; }
+  .hero-panel div { min-height: 112px; }
+  .waitlist-form { padding: 1rem; }
+  .button, .waitlist-form input, .waitlist-form select { min-height: 48px; }
+  .share-link-row { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {
-  h1 { font-size: 3rem; }
-  h2 { font-size: 2.15rem; }
+  h1 { font-size: clamp(2.1rem, 11vw, 2.6rem); line-height: 1.12; }
+  h2 { font-size: clamp(1.7rem, 9vw, 2.15rem); line-height: 1.15; }
+  .lede { font-size: 1.08rem; }
   .hero-panel, .waitlist-status-grid, .share-link-row { grid-template-columns: 1fr; }
   .actions .button, .waitlist-form .button { width: 100%; }
+  .hero-copy { gap: 1rem; }
+  .site-header { gap: .6rem; }
+  .brand { font-size: 1.08rem; }
+  .site-header .button.small { min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0s !important; transition-duration: 0s !important; }
 }
