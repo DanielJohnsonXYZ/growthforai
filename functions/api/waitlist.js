@@ -127,6 +127,19 @@ async function buildStatus(db, signup, origin) {
   };
 }
 
+const toClientStatus = (status) => ({
+  position: status.position,
+  referrals: status.referrals,
+  total: status.total,
+  referralLink: status.referralLink,
+  rewards: status.rewards || [],
+  email: status.email,
+  name: status.name,
+  company: status.company,
+  stage: status.stage,
+  referralCode: status.referralCode,
+});
+
 function welcomeEmail(status) {
   const name = status.name ? escapeHtml(status.name) : "there";
   const link = escapeHtml(status.referralLink);
@@ -185,12 +198,17 @@ export async function onRequestPost({ request, env }) {
   const name = cleanText(payload.name, 80);
   const company = cleanText(payload.company, 100);
   const stage = cleanText(payload.stage, 60);
+  if (!name) return json({ error: "Add your name." }, 400);
+  if (!company) return json({ error: "Add your company or project." }, 400);
   const rawReferral = cleanText(payload.ref, 24).toUpperCase();
   const userAgent = cleanText(request.headers.get("user-agent"), 240);
   const ipHash = await hashIp(request);
 
   const existing = await findSignup(env.WAITLIST_DB, email);
-  if (existing) return json(await buildStatus(env.WAITLIST_DB, existing, origin));
+  if (existing) {
+    const existingStatus = await buildStatus(env.WAITLIST_DB, existing, origin);
+    return json(toClientStatus(existingStatus));
+  }
 
   let referredBy = null;
   if (rawReferral) {
@@ -233,7 +251,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   await Promise.allSettled(emailTasks);
-  return json(status, 201);
+  return json(toClientStatus(status), 201);
 }
 
 export async function onRequestGet({ request, env }) {
@@ -246,5 +264,6 @@ export async function onRequestGet({ request, env }) {
   const signup = await findSignup(env.WAITLIST_DB, email);
   if (!signup) return json({ error: "No waitlist signup found for that email." }, 404);
 
-  return json(await buildStatus(env.WAITLIST_DB, signup, url.origin));
+  const status = await buildStatus(env.WAITLIST_DB, signup, url.origin);
+  return json(toClientStatus(status));
 }

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Growth For AI</title>
+  <desc id="desc">Turn your AI demo into a real company in 12 weeks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f8fa"/>
+      <stop offset="55%" stop-color="#edf2f8"/>
+      <stop offset="100%" stop-color="#f8f6f2"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1f4f8f"/>
+      <stop offset="100%" stop-color="#173b6b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1040" cy="80" r="190" fill="#1f4f8f" opacity="0.08"/>
+  <circle cx="120" cy="560" r="220" fill="#9f7a3a" opacity="0.08"/>
+
+  <text x="84" y="122" font-family="Inter,Arial,sans-serif" font-size="56" font-weight="800" fill="#172027">
+    growthfor
+    <tspan fill="#1f4f8f">ai</tspan>
+  </text>
+
+  <text x="84" y="220" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="#173b6b" letter-spacing="2">
+    COHORT 01 - REFERRAL WAITLIST OPEN
+  </text>
+
+  <text x="84" y="306" font-family="Inter,Arial,sans-serif" font-size="74" font-weight="800" fill="#172027">
+    Turn your AI demo
+  </text>
+  <text x="84" y="388" font-family="Inter,Arial,sans-serif" font-size="74" font-weight="800" fill="#172027">
+    into a real company.
+  </text>
+  <text x="84" y="468" font-family="Inter,Arial,sans-serif" font-size="68" font-weight="800" fill="url(#accent)">
+    In 12 weeks.
+  </text>
+
+  <rect x="84" y="520" rx="14" ry="14" width="330" height="62" fill="url(#accent)"/>
+  <text x="250" y="560" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff">
+    Join the waitlist
+  </text>
+</svg>
