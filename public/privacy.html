@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy Policy | Growth for AI</title><meta name="description" content="Privacy policy for Growth for AI, a We Scale Startups programme."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://growthforai.com/privacy"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:title" content="Privacy Policy | Growth for AI"><meta property="og:description" content="Privacy policy for Growth for AI, a We Scale Startups programme."><meta property="og:url" content="https://growthforai.com/privacy"><meta property="og:image" content="https://growthforai.com/assets/growth-for-ai-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Privacy Policy | Growth for AI"><meta name="twitter:description" content="Privacy policy for Growth for AI, a We Scale Startups programme."><meta name="twitter:image" content="https://growthforai.com/assets/growth-for-ai-og.png"><meta name="ai:summary" content="Privacy policy for Growth for AI, a We Scale Startups programme."><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://growthforai.com/#organization","name":"We Scale Startups","url":"https://growthforai.com","sameAs":["https://wescalestartups.com","https://www.linkedin.com/company/wescalestartups"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://danieljohnson.xyz/#person","name":"Daniel Johnson","url":"https://danieljohnson.xyz","image":"https://growthforai.com/assets/daniel-johnson.jpg","sameAs":["https://www.linkedin.com/in/danieljohnsonxyz/","https://danieljohnson.xyz"],"worksFor":{"@id":"https://growthforai.com/#organization"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://growthforai.com/#website","name":"Growth for AI","url":"https://growthforai.com","publisher":{"@id":"https://growthforai.com/#organization"}}</script></head> <body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMKJ3K9B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> <main>  <section style="max-width: 860px; margin: 0 auto; padding: 4rem 1.25rem;"> <h1>Privacy Policy</h1> <p>Growth for AI is a We Scale Startups programme. We collect the information you submit through application, contact, and newsletter forms so we can respond, review fit, and send relevant updates.</p> <h2>What we collect</h2> <p>Name, email, company details, stage, application answers, referral context, and standard analytics signals such as page views, referrers, and campaign parameters.</p> <h2>How we use it</h2> <p>We use this information to review applications, communicate with founders, improve the site, understand attribution, and send founder growth notes where requested.</p> <h2>Contact</h2> <p>For privacy questions, email <a href="mailto:daniel@wescalestartups.com">daniel@wescalestartups.com</a>.</p> </section>   </main> <script>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "page_context",
+        page_path: window.location.pathname,
+        page_title: document.title,
+        page_location: window.location.href
+      });
+      (() => {
+        const AI_SOURCES = ["chatgpt", "openai", "perplexity", "gemini", "claude", "copilot", "you.com", "phind"];
+        const params = new URLSearchParams(window.location.search);
+        const utmSource = (params.get("utm_source") || "").toLowerCase();
+        const utmMedium = (params.get("utm_medium") || "").toLowerCase();
+        let referrerHost = "";
+        try {
+          referrerHost = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : "";
+        } catch {}
+        const matchedSource = AI_SOURCES.find((source) => utmSource.includes(source) || referrerHost.includes(source));
+        if (!matchedSource && utmMedium !== "ai" && utmMedium !== "llm") return;
+        window.dataLayer.push({
+          event: "ai_referral_session",
+          ai_source: matchedSource || utmSource || "unknown",
+          ai_medium: utmMedium || "referrer",
+          ai_referrer_host: referrerHost || "none",
+          page_path: window.location.pathname,
+          page_location: window.location.href
+        });
+      })();
+    </script> </body> </html>
