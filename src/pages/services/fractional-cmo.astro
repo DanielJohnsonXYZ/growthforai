@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AnswerEvidenceBlock from "../../components/AnswerEvidenceBlock.astro";
+
+const faqs = [
+  {
+    question: "Who is this for?",
+    answer:
+      "Post-PMF AI and B2B SaaS teams where the founder still owns GTM decisions, pipeline is inconsistent, and the company needs a senior operator before hiring a full-time CMO."
+  },
+  {
+    question: "What changes in the first month?",
+    answer:
+      "The team gets a clear bottleneck diagnosis, a weekly decision cadence, priority experiments, and reporting tied to commercial outcomes."
+  },
+  {
+    question: "What is delivered?",
+    answer:
+      "A practical operating system: positioning updates, experiment backlog, ownership map, and scale-stop-fix decision rules."
+  }
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://growthforai.com/" },
+      { "@type": "ListItem", position: 2, name: "Services", item: "https://growthforai.com/services/fractional-cmo" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Fractional CMO for AI companies",
+    description:
+      "Embedded senior GTM leadership for AI-native teams that need predictable pipeline, stronger positioning, and weekly commercial decision-making.",
+    provider: { "@id": "https://growthforai.com/#organization" },
+    serviceType: "Fractional CMO",
+    areaServed: ["United Kingdom", "United States", "Europe", "APAC"],
+    url: "https://growthforai.com/services/fractional-cmo"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer
+      }
+    }))
+  }
+];
+---
+
+<BaseLayout
+  title="Fractional CMO for AI Companies | Growth for AI"
+  description="Embedded senior GTM leadership for AI-native teams that need predictable pipeline, stronger positioning, and weekly commercial decisions."
+  path="/services/fractional-cmo"
+  schema={schema}
+  lastReviewed="8 May 2026"
+  sources={[
+    { label: "Founder FAQ", href: "/faq" },
+    { label: "Answer-first GTM guide", href: "/insights/answer-first-gtm" }
+  ]}
+>
+  <section style="max-width: 920px; margin: 0 auto; padding: 4rem 1.25rem;">
+    <h1>Fractional CMO for AI growth teams</h1>
+    <p>
+      This engagement is for teams that have traction but still rely on founder heroics for GTM decisions. The work focuses on one
+      bottleneck at a time and builds a weekly rhythm your team can keep running.
+    </p>
+    <AnswerEvidenceBlock
+      answer="Use a fractional CMO when your GTM constraint is judgement and prioritisation, not just channel execution."
+      evidence={[
+        "Most stalled teams are active across channels but lack decision ownership.",
+        "Weekly cadence plus explicit scale/stop/fix rules improves decision speed.",
+        "Answer-first messaging reduces ambiguity in AI and human search retrieval."
+      ]}
+      provenance={[
+        "Methods are mirrored in policy and attribution patterns on this site.",
+        "Implementation pattern aligns with published fractional CMO playbooks."
+      ]}
+    />
+
+    <section style="margin-top: 2rem;">
+      <h2>Common founder questions</h2>
+      {faqs.map((item) => (
+        <details style="margin-bottom: 0.75rem;">
+          <summary><strong>{item.question}</strong></summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </section>
+
+    <section style="margin-top: 2rem;">
+      <h2>Related pages</h2>
+      <ul>
+        <li><a href="/faq">FAQ and buying criteria</a></li>
+        <li><a href="/insights/answer-first-gtm">Answer-first GTM guide</a></li>
+        <li><a href="/ai-policy">AI usage and attribution policy</a></li>
+      </ul>
+    </section>
+  </section>
+</BaseLayout>

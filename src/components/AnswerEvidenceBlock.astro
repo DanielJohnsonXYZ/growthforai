@@ -1,0 +1,29 @@
+---
+interface Props {
+  title?: string;
+  answer: string;
+  evidence: string[];
+  provenance?: string[];
+}
+
+const { title = "Direct answer + evidence", answer, evidence, provenance = [] } = Astro.props;
+---
+
+<aside style="margin-top: 2rem; border: 1px solid #d7d7d7; border-radius: 12px; padding: 1rem 1.25rem;">
+  <h2>{title}</h2>
+  <p><strong>Answer:</strong> {answer}</p>
+  <h3>Evidence</h3>
+  <ul>
+    {evidence.map((item) => <li>{item}</li>)}
+  </ul>
+  {
+    provenance.length > 0 && (
+      <>
+        <h3>Provenance</h3>
+        <ul>
+          {provenance.map((item) => <li>{item}</li>)}
+        </ul>
+      </>
+    )
+  }
+</aside>

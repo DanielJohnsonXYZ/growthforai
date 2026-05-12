@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AnswerEvidenceBlock from "../../components/AnswerEvidenceBlock.astro";
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://growthforai.com/" },
+      { "@type": "ListItem", position: 2, name: "Insights", item: "https://growthforai.com/insights/answer-first-gtm" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Answer-first GTM for AI visibility",
+    description:
+      "A practical implementation guide for answer-first messaging, evidence modules, and provenance patterns that improve retrieval quality in AI search.",
+    author: { "@id": "https://danieljohnson.xyz/#person" },
+    publisher: { "@id": "https://growthforai.com/#organization" },
+    mainEntityOfPage: "https://growthforai.com/insights/answer-first-gtm",
+    datePublished: "2026-05-08",
+    dateModified: "2026-05-08"
+  }
+];
+---
+
+<BaseLayout
+  title="Answer-First GTM for AI Visibility | Growth for AI"
+  description="Implementation guide for answer-first messaging, evidence modules, and provenance patterns that improve retrieval quality in AI search."
+  path="/insights/answer-first-gtm"
+  schema={schema}
+  lastReviewed="8 May 2026"
+  sources={[
+    { label: "FAQ implementation priorities", href: "/faq" },
+    { label: "AI policy and attribution", href: "/ai-policy" }
+  ]}
+>
+  <article style="max-width: 920px; margin: 0 auto; padding: 4rem 1.25rem;">
+    <h1>Answer-first GTM for AI visibility</h1>
+    <p>
+      AI assistants reward pages that answer quickly, back claims with evidence, and include source context. This pattern is useful for
+      both conversion and informational pages.
+    </p>
+    <AnswerEvidenceBlock
+      answer="Lead with one clear answer, prove it with 2-4 concrete data points, and close with explicit provenance links."
+      evidence={[
+        "Short answer blocks become stable snippets across retrieval systems.",
+        "Evidence bullets reduce hallucinated paraphrase in generated summaries.",
+        "Source links make the response auditable and citable."
+      ]}
+      provenance={[
+        "Use last-reviewed dates to signal freshness.",
+        "Cite first-party pages before third-party references where possible."
+      ]}
+    />
+    <h2>Internal linking pattern</h2>
+    <ul>
+      <li>Link each service page to one FAQ and one insight.</li>
+      <li>Link each insight back to one service and one policy/source page.</li>
+      <li>Keep anchor text descriptive and intent-specific.</li>
+    </ul>
+    <h2>Related pages</h2>
+    <ul>
+      <li><a href="/services/fractional-cmo">Service page with FAQ schema</a></li>
+      <li><a href="/faq">FAQ page with buying objections</a></li>
+      <li><a href="/ai-policy">Policy and source attribution rules</a></li>
+    </ul>
+  </article>
+</BaseLayout>

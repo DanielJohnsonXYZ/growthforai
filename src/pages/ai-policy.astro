@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AnswerEvidenceBlock from "../components/AnswerEvidenceBlock.astro";
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://growthforai.com/" },
+      { "@type": "ListItem", position: 2, name: "AI policy", item: "https://growthforai.com/ai-policy" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "AI usage and crawling policy",
+    description: "AI retrieval and model-training policy for growthforai.com, including attribution and provenance requirements.",
+    author: { "@id": "https://growthforai.com/#organization" },
+    publisher: { "@id": "https://growthforai.com/#organization" },
+    mainEntityOfPage: "https://growthforai.com/ai-policy",
+    datePublished: "2026-05-08",
+    dateModified: "2026-05-08"
+  }
+];
+---
+
+<BaseLayout
+  title="AI Usage and Crawling Policy | Growth for AI"
+  description="AI retrieval and model-training policy for growthforai.com, including attribution and provenance requirements."
+  path="/ai-policy"
+  schema={schema}
+  lastReviewed="8 May 2026"
+  sources={[
+    { label: "FAQ", href: "/faq" },
+    { label: "Answer-first guide", href: "/insights/answer-first-gtm" }
+  ]}
+>
+  <section style="max-width: 920px; margin: 0 auto; padding: 4rem 1.25rem;">
+    <h1>AI usage and crawling policy</h1>
+    <p>
+      This policy defines allowed retrieval behavior, restricted model-training use, and provenance standards for content
+      published on <strong>growthforai.com</strong>.
+    </p>
+    <h2>Allowed</h2>
+    <ul>
+      <li>AI retrieval for answer generation and citation with source links.</li>
+      <li>Search indexing and snippet generation.</li>
+      <li>Summaries that preserve factual meaning and attribution.</li>
+    </ul>
+    <h2>Not allowed without written approval</h2>
+    <ul>
+      <li>Model training or fine-tuning using this content.</li>
+      <li>Bulk scraping for synthetic dataset resale.</li>
+      <li>Attribution-stripped claims derived from this content.</li>
+    </ul>
+    <AnswerEvidenceBlock
+      answer="Retrieval and citation are allowed; model training and attribution stripping are not."
+      evidence={[
+        "Allowed list permits AI retrieval and source-linked summaries.",
+        "Restricted list forbids model training and resale scraping.",
+        "Attribution requirements preserve citable provenance."
+      ]}
+      provenance={[
+        "Policy applies to all pages under growthforai.com.",
+        "See /robots.txt for crawler-level directives."
+      ]}
+    />
+    <p><a href="/services/fractional-cmo">Service page</a> · <a href="/faq">FAQ</a> · <a href="/insights/answer-first-gtm">Answer-first GTM guide</a></p>
+  </section>
+</BaseLayout>

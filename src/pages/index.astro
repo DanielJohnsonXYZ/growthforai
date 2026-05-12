@@ -1,0 +1,749 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const productName = "Growth for AI";
+const programmeName = "Growth for AI 12-Week GTM Operating Programme";
+const startMonth = "June 2026";
+const cohortLine = "Cohort 01 · June 2026 · 12 founders · Application only";
+
+const navItems = [
+  { label: "Apply", href: "#apply" },
+  { label: "What Gets Built", href: "#what-gets-built" },
+  { label: "12 Weeks", href: "#weeks" },
+  { label: "Who It Is For", href: "#who" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Cohort 01", href: "#cohort" }
+];
+
+const footerItems = [
+  ...navItems,
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/danieljohnsonxyz/" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms", href: "/terms" }
+];
+
+const dossierSections = [
+  {
+    label: "Evidence",
+    items: ["Startup Snapshot", "Customer Hypothesis", "Interview Evidence", "JTBD Maps", "Beachhead Segment", "PMF Diagnosis"]
+  },
+  {
+    label: "Engine",
+    items: ["Messaging Map", "Activation Metric", "Retention Dashboard", "GTM Channel Plan", "Compute-Aware Pricing", "Growth Loop"]
+  },
+  {
+    label: "Story",
+    items: ["Defensibility Memo", "\"If OpenAI ships this\" Memo", "12-Slide Company Story", "Bootstrap-vs-Fundraise Decision", "90-Day Execution Plan"]
+  }
+];
+
+const aiQuestions = [
+  "Who stays?",
+  "Why do they stay?",
+  "What workflow is being replaced?",
+  "What trust barrier blocks adoption?",
+  "Can generic AI solve this well enough?",
+  "Does the pricing survive heavy usage?",
+  "Which channel fits the ACV and buyer complexity?",
+  "What defence exists if the platform ships the feature?"
+];
+
+const whoFor = [
+  "Working demo, MVP, prototype, pilot, or early product",
+  "User feedback, early revenue, investor interest, or market signal, but no repeatable GTM motion yet",
+  "Interest, but not enough revenue",
+  "Users, but not enough retention",
+  "Founder-led sales, but no system behind it",
+  "A promising product, but unclear ICP, messaging, pricing, channel focus, or company story"
+];
+
+const whoNotFor = [
+  "Idea-stage founders who have not built anything yet",
+  "Passive learning",
+  "Founders looking for motivation or a collection of AI tools",
+  "Teams looking to outsource growth while avoiding customer work",
+  "Founders trying to protect the current idea from evidence"
+];
+
+const phase1Artifacts = [
+  "Startup Snapshot",
+  "Falsifiable hypothesis",
+  "Assumption Pyramid",
+  "Customer interview evidence",
+  "JTBD maps",
+  "Beachhead segment",
+  "Experiment backlog",
+  "Messaging Map"
+];
+
+const phase2Artifacts = [
+  "PMF memo",
+  "Retention curve diagnosis",
+  "Aha moment definition",
+  "Activation metric",
+  "Live dashboard",
+  "Churn segmentation",
+  "Onboarding redesign",
+  "Compute-aware pricing logic"
+];
+
+const phase3Artifacts = [
+  "GTM motion decision",
+  "90-day channel plan",
+  "First 30-day growth test",
+  "Compute economics sheet",
+  "Growth loop",
+  "Defensibility memo",
+  "\"If OpenAI ships this\" memo",
+  "12-slide company story",
+  "90-day execution plan"
+];
+
+const differentiators = [
+  ["AI-specific", "Built for products where trust matters, usage can carry real cost, generic AI is the default competitor, and platform risk is always present."],
+  ["Retention-first", "Most early AI products fail after the first try. Interest is easy to create. Repeat usage is harder."],
+  ["Compute-aware", "Growth only matters if the economics work. Pricing and usage costs are part of the programme from the beginning."],
+  ["Founder-led", "Early GTM usually starts with the founder. The programme helps turn founder intensity into a system the company can later scale."],
+  ["Defensibility-aware", "Every founder writes down what still matters if a foundation model company or incumbent ships the core feature."],
+  ["Artifact-driven", "Every module ends with a real deliverable: a memo, dashboard, map, sheet, plan, or pitch asset that can be used outside the programme."]
+];
+
+const faqItems = [
+  ["Is this a course or a programme?", "It is closer to a GTM operating system than a traditional course. There is teaching, but the value comes from applying the frameworks, shipping artifacts, and getting teardown feedback."],
+  ["Is revenue required?", "No, but there should be something real to test. The programme is best for founders with a demo, MVP, pilot, early users, early revenue, or a clear product direction already in motion."],
+  ["Is this for non-technical founders?", "Yes, if the founder is building or leading an AI product and responsible for GTM. The programme is especially useful for technical founders, but technical ability is not the requirement. Proximity to real GTM decisions is."],
+  ["Will this help with fundraising?", "Yes, but it is not a fundraising course. The programme helps build the evidence, retention logic, GTM plan, pricing strategy, and company story that make fundraising conversations stronger."],
+  ["Will this help get customers?", "The goal is a more repeatable path to customers. The work covers ICP, positioning, messaging, channel selection, founder-led sales, experiments, activation, and retention. It is not a done-for-you sales service."],
+  ["How much time does it take?", "Plan for 4 to 6 hours per week. More time will create more value, especially for customer interviews, implementation, and weekly artifact work."],
+  ["What if a live session is missed?", "Sessions will be recorded where appropriate, but the live work matters. The programme is designed for founders who want pressure, feedback, and implementation, not just access to content."],
+  ["What is the final output?", "The final output is a GTM Evidence Dossier for the company. It includes customer evidence, PMF diagnosis, retention dashboard, messaging map, pricing logic, GTM motion, defensibility memo, company story, and 90-day plan."]
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "@id": "https://growthforai.com/#programme",
+    name: programmeName,
+    description: "A 12-week GTM programme for AI founders who have built something real, but still need a repeatable path to customers, retention, pricing, and growth.",
+    provider: { "@id": "https://growthforai.com/#organization" },
+    url: "https://growthforai.com/",
+    teaches: ["AI GTM strategy", "ICP validation", "AI retention", "Compute-aware pricing", "Investor-ready GTM narrative"],
+    audience: { "@type": "Audience", audienceType: "AI founders with a working demo, MVP, pilots, users, or early revenue" },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      name: "Cohort 01",
+      courseMode: "Online",
+      startDate: "2026-06",
+      maximumAttendeeCapacity: 12
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer }
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://growthforai.com/" }]
+  }
+];
+---
+
+<BaseLayout
+  title="Growth for AI - Turn your AI product from demo into company"
+  description="A 12-week GTM programme for AI founders who have built something real, but still need a repeatable path to customers, retention, pricing, and growth."
+  path="/"
+  image="/assets/growth-for-ai-og.png"
+  schema={schema}
+>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Growth for AI home"><span>Growth</span><span>for AI</span></a>
+    <nav aria-label="Primary navigation">
+      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="cohort-pill">{cohortLine}</p>
+      <h1>Turn your AI product from demo into company.</h1>
+      <p class="lede">
+        A 12-week GTM programme for AI founders who have built something real, but still need a repeatable path to customers, retention, pricing, and growth.
+      </p>
+      <p class="supporting">
+        This is built for the messy middle: the demo works, people show interest, but the commercial system around the product is still unclear.
+      </p>
+      <p class="supporting">
+        By the end, founders leave with a GTM Evidence Dossier: customer evidence, PMF diagnosis, retention dashboard, compute-aware pricing, GTM motion, defensibility memo, and a 90-day execution plan.
+      </p>
+      <div class="cta-row">
+        <a class="button primary" href="#apply">Apply for Cohort 01</a>
+        <a class="button secondary" href="#what-gets-built">See what gets built</a>
+      </div>
+    </div>
+    <aside class="dossier" aria-label="GTM Evidence Dossier">
+      <div class="dossier-top">
+        <p>GTM Evidence Dossier</p>
+        <span>{cohortLine}</span>
+      </div>
+      {dossierSections.map((section) => (
+        <div class="dossier-group">
+          <p class="dossier-group-label">{section.label}</p>
+          <div class="dossier-stack">
+            {section.items.map((item, index) => (
+              <article style={`--i:${index}`}>
+                <strong>{item}</strong>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </aside>
+  </section>
+
+  <!-- AI made it easier to build -->
+  <section class="section" id="ai-era">
+    <div class="section-inner">
+      <h2>AI made it easier to build. Growth is still hard.</h2>
+      <div class="rich-copy">
+        <p>Founders can now ship demos, prototypes, and MVPs faster than ever.</p>
+        <p>But the commercial work has not gone away.</p>
+        <p>The product still needs a clear customer. The first try still needs to turn into repeat usage. Pricing still needs to work once compute costs are included. The GTM motion still needs to fit the product, buyer, and stage of the company.</p>
+        <p>That is where a lot of AI startups get stuck.</p>
+        <p>There is something impressive to show, but the business around it is still unclear.</p>
+        <p><strong>Growth for AI helps founders build that missing commercial layer.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Most AI startups do not die because the demo was bad -->
+  <section class="section death-section">
+    <div class="section-inner">
+      <h2>Most AI startups do not die because the demo was bad.</h2>
+      <p class="big dark">They die because the business never became real.</p>
+      <div class="death-list">
+        <p>People like the demo, but nobody urgently buys.</p>
+        <p>Users try it once, then disappear.</p>
+        <p>The product gets attention, but no repeatable channel emerges.</p>
+        <p>Revenue starts to grow, but the margin does not work.</p>
+        <p>The founder is still pushing every sale, activation, follow-up, and growth decision.</p>
+      </div>
+      <p class="warning-end">At that point, more tactics will not fix the problem. The company needs a GTM operating system.</p>
+    </div>
+  </section>
+
+  <!-- A GTM operating system for AI founders -->
+  <section class="section" id="what-this-is">
+    <div class="section-inner">
+      <h2>A GTM operating system for AI founders.</h2>
+      <div class="rich-copy">
+        <p class="big">Growth for AI is built around one principle:</p>
+        <p class="principle">Every week, founders make one hard GTM decision, apply one AI-specific framework, build one real artifact, and bring it to teardown.</p>
+        <p>No passive content. No generic SaaS advice. No long list of growth hacks.</p>
+        <p>The programme pressure-tests the customer, problem, positioning, pricing, retention curve, GTM motion, and company story.</p>
+        <p>By the end, the company should be easier to explain, easier to sell, easier to measure, and easier to defend.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What gets built -->
+  <section class="section" id="what-gets-built">
+    <div class="section-inner">
+      <p class="eyebrow">What gets built</p>
+      <h2>The GTM Evidence Dossier</h2>
+      <p class="intro">The main output of the programme is a complete GTM dossier for the company. It is a set of commercial assets that can be used with customers, advisors, investors, hires, and the internal team.</p>
+      <div class="pillar-grid">
+        <article>
+          <h3>Evidence</h3>
+          <p>This is the proof behind the company.</p>
+          <ul>
+            <li>Startup snapshot</li>
+            <li>Customer hypothesis</li>
+            <li>Interview evidence</li>
+            <li>JTBD maps</li>
+            <li>Beachhead segment</li>
+            <li>PMF diagnosis</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Engine</h3>
+          <p>This is the operating layer that helps the company grow.</p>
+          <ul>
+            <li>Messaging map</li>
+            <li>Activation metric</li>
+            <li>Retention dashboard</li>
+            <li>GTM channel plan</li>
+            <li>Compute-aware pricing sheet</li>
+            <li>Growth loop</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Story</h3>
+          <p>This is the narrative that makes the company easier to understand.</p>
+          <ul>
+            <li>Defensibility memo</li>
+            <li>"If OpenAI ships this" memo</li>
+            <li>12-slide company story</li>
+            <li>Bootstrap-vs-fundraise decision</li>
+            <li>90-day execution plan</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Built for AI products with AI-specific problems -->
+  <section class="section comparison-section" id="ai-specific">
+    <div class="section-inner">
+      <h2>Built for AI products with AI-specific problems.</h2>
+      <div class="rich-copy">
+        <p>Traditional SaaS advice does not fully map to AI companies.</p>
+        <p>AI products are easier to try. Easier to copy. Easier to abandon. More expensive to serve. Harder to trust. More exposed to platform risk.</p>
+        <p>That changes how growth has to be approached.</p>
+        <p class="big">The useful questions become:</p>
+      </div>
+      <div class="question-grid">
+        {aiQuestions.map((q) => (
+          <article>
+            <p>{q}</p>
+          </article>
+        ))}
+      </div>
+      <p class="note">Growth for AI is designed around those questions.</p>
+    </div>
+  </section>
+
+  <!-- Who this is for -->
+  <section class="section fit-section" id="who">
+    <div class="section-inner">
+      <h2>Who this is for</h2>
+      <p class="intro">Growth for AI is for technical, product-led, or founder-led AI teams who have already built something and now need commercial clarity.</p>
+      <p class="intro">It is a strong fit for companies with a working demo, MVP, prototype, pilot, or early product.</p>
+      <p class="intro">It is also a strong fit where there is user feedback, early revenue, investor interest, or market signal, but no repeatable GTM motion yet.</p>
+      <div class="fit-grid">
+        <article>
+          <h3>Common situations:</h3>
+          <ul>
+            {whoFor.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="fit-note">This is especially relevant for AI SaaS, AI workflow tools, dev tools, vertical AI products, automation products, and founder-led B2B AI startups.</p>
+        </article>
+        <article class="not-fit">
+          <h3>Who this is not for</h3>
+          <ul>
+            {whoNotFor.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="fit-note light">The programme works best when founders are willing to talk to customers, expose weak assumptions, kill bad ideas early, and make decisions from evidence.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How the 12 weeks work -->
+  <section class="section path-section" id="weeks">
+    <div class="section-inner">
+      <h2>How the 12 weeks work</h2>
+
+      <div class="phase-block">
+        <div class="phase-header">
+          <span class="phase-marker">Weeks 1 to 4</span>
+          <h3>Validate the pain</h3>
+        </div>
+        <p>The first phase pressure-tests the customer, problem, and assumptions underneath the company.</p>
+        <p>The work clarifies who the product is for, what painful job it does, what customers currently do instead, and which assumptions could kill the business.</p>
+        <div class="tag-row">{phase1Artifacts.map((item) => <span>{item}</span>)}</div>
+        <p class="phase-goal">The goal is to stop debating the idea and start proving what matters.</p>
+      </div>
+
+      <div class="phase-block">
+        <div class="phase-header">
+          <span class="phase-marker">Weeks 5 to 8</span>
+          <h3>Prove retention</h3>
+        </div>
+        <p>Once the pain is clearer, the next job is to diagnose whether the product creates behaviour that can compound.</p>
+        <p>This phase looks at activation, time to value, retention, churn, trust barriers, and the first metric that actually matters.</p>
+        <div class="tag-row">{phase2Artifacts.map((item) => <span>{item}</span>)}</div>
+        <p class="phase-goal">The goal is to understand whether people are changing behaviour, or just being polite.</p>
+      </div>
+
+      <div class="phase-block">
+        <div class="phase-header">
+          <span class="phase-marker">Weeks 9 to 12</span>
+          <h3>Build the GTM engine</h3>
+        </div>
+        <p>The final phase focuses on the growth motion that fits the company.</p>
+        <p>This means defining the channel, loop, pricing model, defensibility, hiring sequence, and company story.</p>
+        <div class="tag-row">{phase3Artifacts.map((item) => <span>{item}</span>)}</div>
+        <p class="phase-goal">The goal is to leave with a GTM system that can be run, measured, and improved.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The weekly rhythm -->
+  <section class="section rhythm-section" id="rhythm">
+    <div class="section-inner">
+      <h2>The weekly rhythm</h2>
+      <p class="intro">Each week follows the same cadence.</p>
+      <ol class="steps">
+        <li><span>1</span><strong>Make the decision.</strong></li>
+        <li><span>2</span><strong>Learn the framework.</strong></li>
+        <li><span>3</span><strong>Apply it to the company.</strong></li>
+        <li><span>4</span><strong>Ship the artifact.</strong></li>
+        <li><span>5</span><strong>Bring it to teardown.</strong></li>
+        <li><span>6</span><strong>Leave with a clearer next move.</strong></li>
+      </ol>
+      <p class="teardown-note">The artifact is the point.</p>
+    </div>
+  </section>
+
+  <!-- What makes Growth for AI different -->
+  <section class="section" id="different">
+    <div class="section-inner">
+      <h2>What makes Growth for AI different</h2>
+      <div class="differentiator-grid">
+        {differentiators.map(([title, text]) => (
+          <article>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Built and led by Daniel Johnson -->
+  <section class="section daniel-section" id="daniel">
+    <div class="section-inner split">
+      <div>
+        <p class="eyebrow">Built and led by Daniel Johnson</p>
+        <h2>Built and led by Daniel Johnson</h2>
+        <img class="daniel-photo" src="/assets/daniel-johnson.jpg" alt="Daniel Johnson" loading="lazy" />
+      </div>
+      <div class="rich-copy">
+        <p>
+          Growth for AI is led by Daniel Johnson, founder of We Scale Startups and a fractional CMO for AI and B2B SaaS companies.
+        </p>
+        <p>
+          Daniel works with founders on positioning, GTM strategy, demand generation, acquisition, and founder-led growth.
+        </p>
+        <p>
+          His work sits at the intersection of operator-led growth and AI-native startup strategy, with experience across We Scale Startups, Google for Startups, Techstars, Cambridge Judge Business School, and GrowthMentor.
+        </p>
+        <p>
+          This programme turns that operating experience into a structured 12-week process for founders moving from product progress to commercial proof.
+        </p>
+        <div class="logo-row" aria-label="Daniel has facilitated growth workshops and mentored founders through">
+          <strong>We Scale Startups</strong>
+          <strong>Google for Startups</strong>
+          <strong>Techstars</strong>
+          <strong>Cambridge Judge</strong>
+          <strong>GrowthMentor</strong>
+        </div>
+        <div class="link-row">
+          <a href="https://www.linkedin.com/in/danieljohnsonxyz/">LinkedIn</a>
+          <a href="https://wescalestartups.com/">We Scale Startups</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cohort 01 -->
+  <section class="section cohort-section" id="cohort">
+    <div class="section-inner">
+      <p class="eyebrow">Cohort 01</p>
+      <h2>Cohort 01</h2>
+      <p class="intro">Growth for AI is currently opening its first cohort. This is a small, application-only group for founders who want direct feedback, practical pressure, and a real operating system for growth.</p>
+
+      <div class="cohort-grid">
+        <div class="cohort-details">
+          <h3>Format</h3>
+          <ul>
+            <li>12 weeks</li>
+            <li>Live workshops</li>
+            <li>Artifact teardowns</li>
+            <li>Private founder group</li>
+            <li>Templates and working documents</li>
+            <li>Weekly implementation rhythm</li>
+            <li>Final GTM Evidence Dossier</li>
+          </ul>
+        </div>
+        <div class="cohort-details">
+          <h3>Commitment</h3>
+          <p>Expect 4 to 6 hours per week.</p>
+          <p>This includes the live session, artifact work, customer research, and implementation.</p>
+          <h3>Seats</h3>
+          <p>Cohort 01 is limited to 12 founders. This keeps the room focused and makes the teardown work useful.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application process -->
+  <section class="section" id="application-process">
+    <div class="section-inner">
+      <h2>Application process</h2>
+      <div class="process-grid">
+        <article>
+          <span class="process-num">1</span>
+          <h3>Apply</h3>
+          <p>Share what the company is building, who it is for, how far along it is, and what growth problem needs solving.</p>
+        </article>
+        <article>
+          <span class="process-num">2</span>
+          <h3>Fit review</h3>
+          <p>The application is reviewed for stage, product, and current bottleneck.</p>
+        </article>
+        <article>
+          <span class="process-num">3</span>
+          <h3>Short call</h3>
+          <p>If there is a fit, the next step is a short call to discuss the company and answer questions.</p>
+        </article>
+        <article>
+          <span class="process-num">4</span>
+          <h3>Join the cohort</h3>
+          <p>Accepted founders receive payment details, pre-work, and access to the cohort space.</p>
+        </article>
+      </div>
+      <div class="process-cta">
+        <a class="button primary" href="#apply">Apply for Cohort 01</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-section" id="faq">
+    <div class="section-inner">
+      <p class="eyebrow">FAQ</p>
+      <h2>FAQ</h2>
+      <div class="faq-list">
+        {faqItems.map(([question, answer]) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Apply -->
+  <section class="section apply-section" id="apply">
+    <div class="section-inner apply-grid">
+      <div>
+        <p class="eyebrow">Application</p>
+        <h2>Apply for Cohort 01</h2>
+        <p class="cohort-note">{cohortLine}</p>
+        <p class="microcopy">Takes 3 minutes. Serious AI founders only.</p>
+      </div>
+      <div class="application-shell">
+        <form class="apply-form" action="mailto:daniel@wescalestartups.com" method="post" enctype="text/plain">
+          <label>Name <input name="name" autocomplete="name" required /></label>
+          <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+          <label>Company <input name="company" autocomplete="organization" required /></label>
+          <label>Stage
+            <select name="stage" required>
+              <option value="">Select stage</option>
+              <option>Working demo</option>
+              <option>MVP</option>
+              <option>Pilot customers</option>
+              <option>Early users</option>
+              <option>Early revenue</option>
+              <option>Seed-stage company</option>
+            </select>
+          </label>
+          <label>What are you building? <textarea name="company_context" rows="4" required></textarea></label>
+          <label>What is the GTM problem you need to solve? <textarea name="gtm_problem" rows="4" required></textarea></label>
+          <button class="button primary" type="submit">Apply now</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section final-cta">
+    <div class="section-inner narrow">
+      <h2>Built fast. Now prove the company.</h2>
+      <p>If growth still depends on instinct, hope, or founder force, the next step is to build the commercial system around the product.</p>
+      <p>Cohort 01 is application-only.</p>
+      <a class="button primary" href="#apply">Apply for Cohort 01</a>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="/" aria-label="Growth for AI home"><span>Growth</span><span>for AI</span></a>
+        <p>Growth for AI is a We Scale Startups programme.</p>
+        <p>Daniel Johnson · We Scale Startups</p>
+      </div>
+      <form class="newsletter" action="mailto:daniel@wescalestartups.com" method="post" enctype="text/plain">
+        <label>The GTM Teardown
+          <span>Get one AI GTM teardown every week. Real examples, sharper positioning, retention lessons, pricing logic, and founder growth notes.</span>
+          <input type="email" name="newsletter_email" placeholder="you@company.com" required />
+        </label>
+        <button class="button secondary" type="submit">Join the newsletter</button>
+      </form>
+      <nav aria-label="Footer navigation">
+        {footerItems.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+    </div>
+  </footer>
+
+  <style>
+    :global(html) { scroll-behavior: smooth; }
+    :global(body) { margin: 0; color: #14171c; background: #fbfaf7; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    :global(*) { box-sizing: border-box; }
+    :global(a) { color: inherit; }
+    .site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 3rem); background: rgba(251, 250, 247, 0.92); border-bottom: 1px solid #e5ddd0; backdrop-filter: blur(14px); }
+    .brand { display: inline-flex; gap: 0.28rem; align-items: baseline; font-weight: 900; text-decoration: none; white-space: nowrap; }
+    .brand span:last-child { color: #6f4d12; }
+    nav { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    nav a { font-size: 0.9rem; text-decoration: none; color: #3f454d; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(340px, 0.98fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding: clamp(2.5rem, 5vw, 5rem) clamp(1rem, 5vw, 5rem) 3.5rem; max-width: 1260px; margin: 0 auto; }
+    .eyebrow { margin: 0 0 0.75rem; color: #7c5614; font-size: 0.78rem; font-weight: 850; text-transform: uppercase; letter-spacing: 0.08em; }
+    h1, h2, h3, p { letter-spacing: 0; }
+    h1 { margin: 0; max-width: 760px; font-size: clamp(2.7rem, 4.8vw, 4.65rem); line-height: 1; }
+    h2 { margin: 0 0 1.5rem; font-size: clamp(2rem, 3.7vw, 4.05rem); line-height: 1.02; }
+    h3 { margin: 0 0 0.7rem; font-size: 1.24rem; }
+    p, li { color: #4b5159; font-size: 1.02rem; line-height: 1.62; }
+    .lede { max-width: 720px; font-size: clamp(1.15rem, 1.8vw, 1.42rem); color: #22262d; line-height: 1.35; }
+    .supporting { max-width: 780px; }
+    .supporting + .supporting { margin-top: 0.5rem; }
+    .cohort-pill, .cohort-note { display: inline-flex; width: fit-content; margin: 0 0 1rem; padding: 0.52rem 0.75rem; border: 1px solid #d4c4a8; border-radius: 999px; background: #fff8e9; color: #6b4b16; font-weight: 850; }
+    .cta-row, .link-row { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; margin-top: 1.2rem; }
+    .button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 0.82rem 1.05rem; border: 1px solid #14171c; border-radius: 8px; font-weight: 850; text-decoration: none; cursor: pointer; }
+    .button.primary { color: #fff; background: #111827; }
+    .button.secondary { color: #111827; background: #fffaf0; }
+    .microcopy { color: #6b4b16; font-weight: 800; }
+    .dossier { position: relative; min-height: 560px; padding: 1.15rem; border: 1px solid #d9cfbd; border-radius: 8px; background: #171a20; box-shadow: 0 28px 70px rgba(17, 24, 39, 0.22); overflow: hidden; }
+    .dossier::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(246,212,125,0.14), transparent 40%); pointer-events: none; }
+    .dossier-top, .dossier-group { position: relative; z-index: 1; }
+    .dossier-top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; margin-bottom: 1rem; }
+    .dossier-top p { margin: 0; color: #fff; font-size: 1.25rem; font-weight: 900; }
+    .dossier-top span { color: #f6d47d; font-size: 0.82rem; text-align: right; }
+    .dossier-group { margin-bottom: 1rem; }
+    .dossier-group-label { margin: 0 0 0.5rem; color: #f6d47d; font-size: 0.78rem; font-weight: 850; text-transform: uppercase; letter-spacing: 0.06em; }
+    .dossier-stack { display: grid; gap: 0.45rem; }
+    .dossier-stack article { display: grid; grid-template-columns: 1fr; align-items: center; min-height: 40px; padding: 0.7rem 0.9rem; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; background: rgba(255,255,255,0.07); transform: translateX(calc(var(--i) * 4px)); }
+    .dossier-stack strong { color: #fff; font-size: 0.9rem; }
+    .section { padding: clamp(3.7rem, 7vw, 6.8rem) clamp(1rem, 5vw, 5rem); }
+    .section-inner { max-width: 1180px; margin: 0 auto; }
+    .narrow { max-width: 860px; }
+    .split { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+    .big { color: #15171a; font-size: clamp(1.35rem, 2.1vw, 2rem); line-height: 1.25; }
+    .big.dark { color: #fff; }
+    .rich-copy p { margin-bottom: 1rem; }
+    .rich-copy p:last-child { margin-bottom: 0; }
+    .intro { max-width: 780px; margin-bottom: 1.5rem; }
+    .note { color: #6b4b16; font-weight: 800; margin-top: 1.5rem; }
+    .principle { padding: 1.2rem; border-left: 5px solid #111827; background: #fff4d8; color: #22262d; font-weight: 750; font-size: clamp(1.15rem, 1.8vw, 1.35rem); }
+    /* Death section */
+    .death-section { color: #fff; background: #0f1319; }
+    .death-section h2, .death-section h3, .death-section p { color: #fff; }
+    .death-list { display: grid; gap: 0.8rem; margin-top: 1.5rem; }
+    .death-list p { color: #dce2ea; font-size: 1.1rem; padding: 0.8rem 1rem; border-left: 3px solid rgba(246,212,125,0.4); background: rgba(255,255,255,0.04); }
+    .warning-end { margin-top: 1.5rem; padding: 1rem 1.1rem; border: 1px solid rgba(246,212,125,0.4); border-radius: 8px; background: rgba(246,212,125,0.08); font-weight: 800; }
+    /* Comparison / AI-specific section */
+    .comparison-section { background: #f5efe5; }
+    .question-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .question-grid article { padding: 1.2rem; border: 1px solid #d9cfbd; border-radius: 8px; background: #fffdfa; }
+    .question-grid p { margin: 0; color: #111827; font-weight: 800; font-size: 1.05rem; }
+    /* Pillar grid */
+    .pillar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .pillar-grid article { min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; padding: 1.2rem; border: 1px solid #d9cfbd; border-radius: 8px; background: #fffdfa; }
+    .pillar-grid h3 { font-size: 1.7rem; }
+    .pillar-grid ul { padding-left: 1.1rem; margin-top: 0.8rem; }
+    .pillar-grid li { margin-bottom: 0.35rem; }
+    /* Fit section */
+    .fit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+    .fit-grid article { padding: 1.2rem; border: 1px solid #d9cfbd; border-radius: 8px; background: #fffdfa; }
+    .fit-note { margin-top: 1rem; color: #6b4b16; font-weight: 800; }
+    .fit-note.light { color: #dce2ea; }
+    .not-fit { background: #171a20 !important; }
+    .not-fit h3, .not-fit li { color: #fff; }
+    /* Phase blocks */
+    .path-section { background: #fbfaf7; }
+    .phase-block { padding: 1.5rem; border: 1px solid #d9cfbd; border-radius: 8px; background: #fffdfa; margin-bottom: 1.5rem; }
+    .phase-block:last-child { margin-bottom: 0; }
+    .phase-header { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+    .phase-marker { color: #7c5614; font-weight: 900; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .phase-header h3 { margin: 0; font-size: 1.5rem; }
+    .phase-goal { margin-top: 1rem; padding: 0.8rem 1rem; border-left: 5px solid #111827; background: #fff4d8; color: #22262d; font-weight: 750; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
+    .tag-row span { padding: 0.38rem 0.55rem; border: 1px solid #d7c8ae; border-radius: 999px; background: #fff4d8; color: #4b3712; font-size: 0.82rem; font-weight: 800; }
+    /* Rhythm section */
+    .rhythm-section { background: #f5efe5; }
+    .steps { display: grid; gap: 0.75rem; padding: 0; margin: 1.5rem 0 0; list-style: none; }
+    .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 1rem; align-items: center; padding: 1rem; border-radius: 8px; background: #fffdfa; border: 1px solid #d9cfbd; }
+    .steps span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; color: #fff; background: #111827; font-weight: 900; }
+    .teardown-note { margin-top: 1.5rem; padding: 1rem 1.1rem; border: 1px solid rgba(246,212,125,0.4); border-radius: 8px; background: rgba(246,212,125,0.08); font-weight: 800; text-align: center; font-size: 1.1rem; }
+    /* Differentiator grid */
+    .differentiator-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .differentiator-grid article { padding: 1.2rem; border: 1px solid #d9cfbd; border-radius: 8px; background: #fffdfa; }
+    .differentiator-grid h3 { font-size: 1.1rem; color: #7c5614; }
+    /* Daniel section */
+    .daniel-section { background: #f5efe5; }
+    .daniel-photo { width: min(100%, 360px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; border: 1px solid #d9cfbd; }
+    .logo-row { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.4rem; align-items: center; }
+    .logo-row strong { padding: 0.55rem 0.7rem; border: 1px solid #d6c9b3; border-radius: 8px; background: #fffdfa; }
+    .link-row a { color: #111827; font-weight: 850; }
+    /* Cohort section */
+    .cohort-section { background: #f5efe5; }
+    .cohort-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .cohort-details { padding: 1.2rem; border: 1px solid #d9cfbd; border-radius: 8px; background: #fffdfa; }
+    .cohort-details h3 { font-size: 1.1rem; color: #7c5614; margin-bottom: 0.8rem; }
+    .cohort-details ul { padding-left: 1.1rem; }
+    .cohort-details li { margin-bottom: 0.35rem; }
+    .cohort-details p { margin-bottom: 0.5rem; }
+    /* Application process */
+    .process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .process-grid article { padding: 1.2rem; border: 1px solid #d9cfbd; border-radius: 8px; background: #fffdfa; }
+    .process-num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; color: #fff; background: #111827; font-weight: 900; margin-bottom: 0.8rem; }
+    .process-grid h3 { font-size: 1.1rem; }
+    .process-cta { margin-top: 2rem; text-align: center; }
+    /* FAQ */
+    .faq-section { background: #f5efe5; }
+    .faq-list { margin-top: 1.5rem; border: 1px solid #d9cfbd; border-radius: 8px; overflow: hidden; background: #fffdfa; }
+    .faq-list details { border-bottom: 1px solid #e3d7c5; padding: 1.2rem; }
+    .faq-list details:last-child { border-bottom: none; }
+    .faq-list summary { cursor: pointer; font-weight: 850; font-size: 1.05rem; }
+    .faq-list p { margin-top: 0.8rem; }
+    /* Apply */
+    .apply-section { background: #eadcc6; }
+    .apply-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+    .application-shell { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; }
+    .apply-form, .newsletter { display: grid; gap: 0.9rem; }
+    label { display: grid; gap: 0.35rem; color: #22262c; font-weight: 850; }
+    label span { color: #dfe4ec; font-weight: 500; line-height: 1.55; }
+    input, select, textarea { width: 100%; border: 1px solid #cdbd9f; border-radius: 8px; padding: 0.85rem; font: inherit; background: #fffdfa; }
+    /* Final CTA */
+    .final-cta { text-align: center; background: #111827; }
+    .final-cta h2, .final-cta p { color: #fff; }
+    .final-cta .microcopy { color: #f6d47d; }
+    /* Footer */
+    .footer { padding: 3rem clamp(1rem, 5vw, 5rem); color: #fff; background: #0f1319; }
+    .footer p, .footer a, .footer label { color: #e5e7eb; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2rem; }
+    .footer nav { align-items: flex-start; }
+    .footer .brand span:last-child { color: #f6d47d; }
+    .footer input { background: #fff; }
+    @media (max-width: 980px) {
+      .site-header { position: static; align-items: flex-start; flex-direction: column; }
+      .hero, .split, .apply-grid, .application-shell, .footer-inner { grid-template-columns: 1fr; }
+      .pillar-grid, .fit-grid, .cohort-grid, .process-grid, .differentiator-grid { grid-template-columns: 1fr; }
+      .question-grid { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(2.45rem, 12vw, 4.2rem); }
+      .section, .hero { padding-inline: 1rem; }
+      .dossier { min-height: auto; }
+      .dossier-stack article { transform: none; }
+      nav { gap: 0.75rem; }
+    }
+  </style>
+</BaseLayout>

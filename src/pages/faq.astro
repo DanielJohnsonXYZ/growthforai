@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AnswerEvidenceBlock from "../components/AnswerEvidenceBlock.astro";
+
+const faqItems = [
+  {
+    question: "How do AI and LLM optimization differ from traditional SEO?",
+    answer:
+      "Traditional SEO optimizes ranking and snippets, while LLM optimization also requires answer-first structure, explicit evidence, and provenance so generated answers remain citable."
+  },
+  {
+    question: "What should be implemented first?",
+    answer:
+      "Start with canonical consistency, schema on money pages, and an answer-evidence block on conversion and informational pages."
+  },
+  {
+    question: "How should we measure AI referrals?",
+    answer:
+      "Capture ai_referral_session events from UTM and referrer signals and segment outcomes by source, medium, and landing page."
+  }
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://growthforai.com/" },
+      { "@type": "ListItem", position: 2, name: "FAQ", item: "https://growthforai.com/faq" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer }
+    }))
+  }
+];
+---
+
+<BaseLayout
+  title="FAQ | Growth for AI"
+  description="FAQ on SEO, GEO, and LLM optimization implementation priorities for AI-native GTM teams."
+  path="/faq"
+  schema={schema}
+  lastReviewed="8 May 2026"
+  sources={[
+    { label: "AI policy", href: "/ai-policy" },
+    { label: "Fractional CMO service", href: "/services/fractional-cmo" }
+  ]}
+>
+  <section style="max-width: 920px; margin: 0 auto; padding: 4rem 1.25rem;">
+    <h1>FAQ</h1>
+    <p>Short answers to the implementation questions founders and operators ask most.</p>
+    <AnswerEvidenceBlock
+      answer="The best near-term gain is consistent answer-evidence structure on key pages, paired with crawlable schema and attribution."
+      evidence={[
+        "AI-generated answers degrade when pages lack explicit evidence blocks.",
+        "Schema-rich pages improve retrieval confidence for entities and services.",
+        "Attribution sections reduce claim drift across summaries and assistant responses."
+      ]}
+      provenance={["Patterns implemented across this site's service, FAQ, and insight templates."]}
+    />
+    <section style="margin-top: 2rem;">
+      {faqItems.map((item) => (
+        <details style="margin-bottom: 0.75rem;">
+          <summary><strong>{item.question}</strong></summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </section>
+  </section>
+</BaseLayout>
