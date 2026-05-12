@@ -259,6 +259,10 @@ export async function onRequestGet({ request, env }) {
 
   const url = new URL(request.url);
   const email = normalizeEmail(url.searchParams.get("email"));
+  if (!email) {
+    const totalRow = await env.WAITLIST_DB.prepare("SELECT COUNT(*) AS count FROM waitlist_signups").first();
+    return json({ total: Number(totalRow?.count || 0) });
+  }
   if (!emailLooksValid(email)) return json({ error: "Add a valid email address." }, 400);
 
   const signup = await findSignup(env.WAITLIST_DB, email);

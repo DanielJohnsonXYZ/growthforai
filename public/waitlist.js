@@ -7,6 +7,29 @@
 
   if (refField) refField.value = ref;
 
+  const queueLabels = document.querySelectorAll("[data-waitlist-total]");
+
+  const formatFounders = (total) => {
+    const count = Number(total || 0);
+    if (!count) return "Founders are joining the Cohort 01 queue now";
+    return `${count} founder${count === 1 ? "" : "s"} already in the Cohort 01 queue`;
+  };
+
+  const updateQueueLabels = (total) => {
+    queueLabels.forEach((label) => {
+      label.textContent = formatFounders(total);
+    });
+  };
+
+  if (queueLabels.length) {
+    fetch("/api/waitlist")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        if (payload && "total" in payload) updateQueueLabels(payload.total);
+      })
+      .catch(() => {});
+  }
+
   const show = (html, tone = "") => {
     if (!result) return;
     result.className = `waitlist-result ${tone}`.trim();
@@ -72,7 +95,7 @@
       show(error.message || "Could not join right now. Try again.", "error");
     } finally {
       button.disabled = false;
-      button.textContent = "Apply for Cohort 01";
+      button.textContent = "Join the Cohort 01 waitlist";
     }
   });
 })();
